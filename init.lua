@@ -16,7 +16,12 @@ vim.g.loaded_netrwPlugin = 1
 -- optionally enable 24-bit colour
 vim.opt.termguicolors = true
 -- nvim tree end
-
+vim.diagnostic.config({
+  virtual_text = true, -- Menampilkan pesan error langsung di samping baris kode
+  signs = true,        -- Menampilkan ikon di margin kiri (gutter)
+  underline = true,    -- Garis bawah merah/kuning pada teks yang error
+  update_in_insert = false, -- Tidak memperbarui error saat sedang mengetik (agar tidak mengganggu)
+})
 
 -- lazy
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -89,7 +94,7 @@ require("lazy").setup({
         vim.cmd.colorscheme "catppuccin-nvim"
       end
     },
-   },
+  },
   defaults = {
     -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
     -- If you know what you're doing, you can set this to `true` to have all your custom plugins lazy-loaded by default.
