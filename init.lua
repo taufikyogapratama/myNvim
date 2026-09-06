@@ -1,4 +1,5 @@
 -- General
+vim.opt.fillchars = { eob = " " }
 vim.g.mapleader = " "
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -45,7 +46,50 @@ require("lazy").setup({
     {
       "nvim-tree/nvim-web-devicons"
     },
-  },
+    {
+      'akinsho/bufferline.nvim',
+      version = "*", 
+      dependencies = 'nvim-tree/nvim-web-devicons',
+      config = function()
+        require("bufferline").setup{}
+      end
+    },
+    {
+      'windwp/nvim-autopairs',
+      event = "InsertEnter",
+      config = true
+    },
+    {
+      "mason-org/mason.nvim",
+      opts = {}
+    },
+    {
+      "mason-org/mason-lspconfig.nvim",
+      opts = {},
+      dependencies = {
+        { "mason-org/mason.nvim", opts = {} },
+        "neovim/nvim-lspconfig",
+      },
+      config = function()
+        require("mason-lspconfig").setup {
+        automatic_enable = {
+          "ts_ls"
+        }
+      }
+      end
+    },
+    { 
+      "catppuccin/nvim", 
+      name = "catppuccin", 
+      priority = 1000,
+      config = function()
+        require("catppuccin").setup({
+          flavour = macchiato
+        })
+        vim.cmd.colorscheme "catppuccin-nvim"
+      end
+    },
+   },
   defaults = {
     -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
     -- If you know what you're doing, you can set this to `true` to have all your custom plugins lazy-loaded by default.
@@ -66,3 +110,9 @@ require("lazy").setup({
 -- keymaps
 vim.keymap.set("n", "<C-s>", ":w<CR>", {silent = true})
 vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>", {silent = true})
+vim.keymap.set("n", "<C-h>", "<C-w>h", {silent = true})
+vim.keymap.set("n", "<C-l>", "<C-w>l", {silent = true})
+vim.keymap.set("n", "<Tab>", ":BufferLineCycleNext<CR>", {silent = true})
+vim.keymap.set("n", "<S-Tab>", ":BufferLineCyclePrev<CR>", {silent = true})
+vim.keymap.set("n", "<leader>x", ":bdelete<CR>", {silent = true})
+vim.keymap.set("n", "<leader>f", ":noh<CR>", {silent = true})
